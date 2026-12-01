@@ -11,6 +11,16 @@ const SITUATIONS = [
   "Other",
 ];
 
+// Property type is required so we can screen out homes Redpoint doesn't buy.
+const PROPERTY_TYPES = [
+  "House",
+  "Condo / Townhome",
+  "Multi-family (2-4 units)",
+  "Mobile / Manufactured",
+  "Land",
+];
+const NOT_A_FIT_TYPE = "Mobile / Manufactured";
+
 // Capture attribution on the FIRST page the visitor lands on, stash it in
 // sessionStorage, then read it back at submit. This survives multi-page
 // visits, where document.referrer at submit time would just be our own domain.
@@ -61,10 +71,12 @@ export default function ContactForm({ preselectedSituation = "" }) {
     name: "",
     phone: "",
     email: "",
+    propertyType: "",
     situation: preselectedSituation,
     message: "",
   });
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | notfit | error
+  const isNotAFit = formData.propertyType === NOT_A_FIT_TYPE;
 
   // Stash first-touch attribution as soon as the form mounts.
   useEffect(() => {
@@ -77,6 +89,15 @@ export default function ContactForm({ preselectedSituation = "" }) {
       alert("Please enter your name and phone number.");
       return;
     }
+    if (!formData.propertyType) {
+      alert("Please choose your property type.");
+      return;
+    }
+    // We don't buy mobile or manufactured homes: don't send it as a lead.
+    if (isNotAFit) {
+      setStatus("notfit");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/submit-contact", {
@@ -84,9 +105,12 @@ export default function ContactForm({ preselectedSituation = "" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...formData, attribution: readAttribution() }),
       });
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.disqualified) {
+        setStatus("notfit");
+      } else if (res.ok) {
         setStatus("sent");
-        setFormData({ name: "", phone: "", email: "", situation: "", message: "" });
+        setFormData({ name: "", phone: "", email: "", propertyType: "", situation: "", message: "" });
       } else {
         setStatus("error");
       }
@@ -94,6 +118,37 @@ export default function ContactForm({ preselectedSituation = "" }) {
       setStatus("error");
     }
   };
+
+  if (status === "notfit") {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        style={{
+          background: "var(--card-bg)",
+          borderRadius: 20,
+          padding: "60px 36px",
+          border: "1px solid rgba(232,226,214,0.06)",
+          textAlign: "center",
+        }}
+      >
+        <h3
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontSize: "1.5rem",
+            fontWeight: 600,
+            marginBottom: 12,
+          }}
+        >
+          Thanks for reaching out.
+        </h3>
+        <p style={{ color: "rgba(232,226,214,0.6)", fontSize: "0.95rem", lineHeight: 1.7, margin: 0 }}>
+          We don't buy mobile or manufactured homes, so we're not the right fit for this one, and we'd rather tell you now than waste your time.
+          If your home is in a park, the management office often knows who buys homes in the community. A local manufactured home dealer, or a real estate agent who lists manufactured homes, can usually help too.
+        </p>
+      </div>
+    );
+  }
 
   if (status === "sent") {
     return (
@@ -196,6 +251,42 @@ export default function ContactForm({ preselectedSituation = "" }) {
           style={inputStyle}
           autoComplete="email"
         />
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <fieldset style={{ border: 0, padding: 0, margin: 0 }} aria-required="true">
+          <legend style={{ ...labelStyle, padding: 0 }}>PROPERTY TYPE *</legend>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {PROPERTY_TYPES.map((opt) => {
+              const selected = formData.propertyType === opt;
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setFormData({ ...formData, propertyType: opt })}
+                  aria-pressed={selected}
+                  style={{
+                    padding: "10px 18px",
+                    borderRadius: 8,
+                    border: `1px solid ${selected ? "var(--warm)" : "rgba(232,226,214,0.12)"}`,
+                    background: selected ? "rgba(196,149,106,0.1)" : "transparent",
+                    color: selected ? "var(--warm)" : "rgba(232,226,214,0.6)",
+                    fontSize: "0.88rem",
+                    fontFamily: "'DM Sans', sans-serif",
+                    cursor: "pointer",
+                    fontWeight: selected ? 600 : 400,
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+          <p aria-live="polite" style={{ fontSize: "0.82rem", color: "rgba(232,226,214,0.6)", lineHeight: 1.6, margin: isNotAFit ? "12px 0 0" : 0 }}>
+            {isNotAFit ? "Heads up: we don't buy mobile or manufactured homes, so we may not be the right fit." : ""}
+          </p>
+        </fieldset>
       </div>
 
       <div style={{ marginBottom: 16 }}>

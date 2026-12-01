@@ -30,10 +30,15 @@ function summarizeSource(a = {}) {
   }
 }
 
+// Redpoint doesn't buy mobile or manufactured homes. Screen them out by the
+// form's property type, or by what the person wrote in the message box.
+const NOT_A_FIT_TYPE = "Mobile / Manufactured";
+const MOBILE_HOME_RE = /\b(mobile|manufactured|trailer)\s*homes?\b|\blot\s*rent\b|\b(mobile\s*home|trailer)\s*park\b|\b(single|double)[\s-]?wide\b/i;
+
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, phone, email, situation, message, attribution = {} } = body;
+    const { name, phone, email, propertyType, situation, message, attribution = {} } = body;
 
     if (!name || !phone) {
       return NextResponse.json({ error: "Name and phone are required" }, { status: 400 });
@@ -41,11 +46,17 @@ export async function POST(request) {
 
     const sourceLabel = summarizeSource(attribution);
 
+    if (propertyType === NOT_A_FIT_TYPE || MOBILE_HOME_RE.test(message || "")) {
+      console.log(`=== NOT A FIT (mobile/manufactured) === ${name} | ${propertyType || "type n/a"} | ${sourceLabel}`);
+      return NextResponse.json({ success: true, disqualified: true });
+    }
+
     // Log the submission (replace with email/CRM integration)
     console.log("=== NEW LEAD ===");
     console.log(`Name: ${name}`);
     console.log(`Phone: ${phone}`);
     console.log(`Email: ${email || "not provided"}`);
+    console.log(`Property type: ${propertyType || "not specified"}`);
     console.log(`Situation: ${situation || "not specified"}`);
     console.log(`Message: ${message || "none"}`);
     console.log(`Source: ${sourceLabel}`);
@@ -82,6 +93,7 @@ export async function POST(request) {
               ${row("Name", name)}
               ${row("Phone", `<a href="tel:${phone}">${phone}</a>`)}
               ${row("Email", email || "Not provided")}
+              ${row("Property type", propertyType || "Not specified")}
               ${row("Situation", situation || "Not specified")}
               ${row("Message", message || "None")}
             </table>
