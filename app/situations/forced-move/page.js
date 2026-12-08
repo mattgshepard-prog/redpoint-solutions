@@ -18,6 +18,9 @@ export default function ForcedMovePage() {
     >
       <h2>When the clock is ticking</h2>
       <p>
+        A job transfer can leave you with a hard move date. We buy homes in the Denver metro area. As fast as 7 days if you need to move quickly, or on your timeline if you need more time. You pick the closing date.
+      </p>
+      <p>
         Your employer says "be in Dallas in 30 days." Your mom in Florida needs full-time care starting next month. Your military orders just came through. Whatever the reason, you need to sell your house and you don't have 90 days to play the traditional listing game.
       </p>
       <p>
