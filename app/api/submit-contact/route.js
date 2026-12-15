@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { recordSmsConsent } from "../../lib/recordSmsConsent";
 
 // Turn raw attribution fields into a single human-readable source label,
 // so the email tells you at a glance where the lead came from.
@@ -38,7 +39,7 @@ const MOBILE_HOME_RE = /\b(mobile|manufactured|trailer)\s*homes?\b|\blot\s*rent\
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, phone, email, propertyType, situation, message, attribution = {} } = body;
+    const { name, phone, email, propertyType, situation, message, attribution = {}, smsConsent = false, consentText = "", consentSource = "" } = body;
 
     if (!name || !phone) {
       return NextResponse.json({ error: "Name and phone are required" }, { status: 400 });
@@ -49,6 +50,14 @@ export async function POST(request) {
     if (propertyType === NOT_A_FIT_TYPE || MOBILE_HOME_RE.test(message || "")) {
       console.log(`=== NOT A FIT (mobile/manufactured) === ${name} | ${propertyType || "type n/a"} | ${sourceLabel}`);
       return NextResponse.json({ success: true, disqualified: true });
+    }
+
+    // REDPOINT_SMS_CONSENT_V1: a checked SMS box is recorded in OverWatch as a Redpoint consent.
+    if (smsConsent && consentText) {
+      await recordSmsConsent({
+        phone, email, name, consentText, sourcePage: consentSource || attribution.landing_page || "",
+        ip: request.headers.get("x-forwarded-for")?.split(",")[0] || "", source: "contact_form",
+      });
     }
 
     // Log the submission (replace with email/CRM integration)

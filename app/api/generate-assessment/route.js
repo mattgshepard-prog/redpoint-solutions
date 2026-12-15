@@ -1,8 +1,17 @@
 import { NextResponse } from "next/server";
 
+import { recordSmsConsent } from "../../lib/recordSmsConsent";
+
 export async function POST(request) {
   try {
-    const { contact, answers, questions } = await request.json();
+    const { contact, answers, questions, smsConsent = false, consentText = "", consentSource = "" } = await request.json();
+    // REDPOINT_SMS_CONSENT_V1
+    if (smsConsent && consentText && contact?.phone) {
+      await recordSmsConsent({
+        phone: contact.phone, email: contact.email, name: contact.name, consentText, sourcePage: consentSource,
+        ip: request.headers.get("x-forwarded-for")?.split(",")[0] || "", source: "situation_assessment",
+      });
+    }
     const KEY = process.env.GEMINI_API_KEY;
 
     if (!KEY) {

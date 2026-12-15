@@ -1,6 +1,8 @@
 // @ts-nocheck
 "use client";
 import { useState, useEffect } from "react";
+import SmsConsentBox from "./SmsConsentBox";
+import { SELLER_SMS_CONSENT } from "../lib/smsConsent";
 
 const SITUATIONS = [
   "Inherited Property",
@@ -75,6 +77,7 @@ export default function ContactForm({ preselectedSituation = "" }) {
     situation: preselectedSituation,
     message: "",
   });
+  const [smsConsent, setSmsConsent] = useState(false); // REDPOINT_SMS_CONSENT_V1
   const [status, setStatus] = useState("idle"); // idle | sending | sent | notfit | error
   const isNotAFit = formData.propertyType === NOT_A_FIT_TYPE;
 
@@ -103,7 +106,13 @@ export default function ContactForm({ preselectedSituation = "" }) {
       const res = await fetch("/api/submit-contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, attribution: readAttribution() }),
+        body: JSON.stringify({
+          ...formData,
+          attribution: readAttribution(),
+          smsConsent,
+          consentText: smsConsent ? SELLER_SMS_CONSENT : "",
+          consentSource: typeof window !== "undefined" ? window.location.href : "",
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.disqualified) {
@@ -111,6 +120,7 @@ export default function ContactForm({ preselectedSituation = "" }) {
       } else if (res.ok) {
         setStatus("sent");
         setFormData({ name: "", phone: "", email: "", propertyType: "", situation: "", message: "" });
+        setSmsConsent(false);
       } else {
         setStatus("error");
       }
@@ -222,23 +232,12 @@ export default function ContactForm({ preselectedSituation = "" }) {
             style={inputStyle}
             required
             aria-required="true"
-            aria-describedby="cf-phone-consent"
-            autoComplete="tel"
+                        autoComplete="tel"
           />
         </div>
       </div>
 
-      <p
-        id="cf-phone-consent"
-        style={{
-          fontSize: "0.72rem",
-          color: "rgba(232,226,214,0.5)",
-          lineHeight: 1.65,
-          margin: "0 0 18px",
-        }}
-      >
-        By providing your phone, you consent to receive follow-up calls or text messages from Redpoint Home Solutions about your property and inquiry. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy" style={{ color: "rgba(232,226,214,0.7)", textDecoration: "underline" }}>Privacy Policy</a>.
-      </p>
+      <SmsConsentBox id="cf-sms-consent" checked={smsConsent} onChange={setSmsConsent} />
 
       <div style={{ marginBottom: 16 }}>
         <label htmlFor="cf-email" style={labelStyle}>EMAIL (OPTIONAL)</label>

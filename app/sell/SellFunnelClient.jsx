@@ -1,5 +1,6 @@
 // @ts-nocheck
 "use client";
+import { SELLER_SMS_CONSENT } from "../lib/smsConsent";
 import { useState, useRef, useEffect, useCallback } from "react";
 
 /**
@@ -22,12 +23,8 @@ const OPENING_MESSAGE =
   "through your options for a property, no pressure and no obligation. What " +
   "should I call you?";
 
-const CONSENT_TEXT =
-  "By checking this box and providing my phone number, I agree to receive calls " +
-  "and text messages (including via automated technology) from Redpoint Home " +
-  "Solutions / Redpoint Consulting, LLC about my property and my options. Consent " +
-  "is not a condition of any purchase or service. Message and data rates may " +
-  "apply. Reply STOP to opt out at any time.";
+// REDPOINT_SMS_CONSENT_V1: shared wording (frequency, HELP, no-sharing added).
+const CONSENT_TEXT = SELLER_SMS_CONSENT;
 
 // Google Ads conversion target for the "Submit lead form" action.
 const GADS_SEND_TO = "AW-18231534549/1tzlCIrc0sMcENXHvPVD";

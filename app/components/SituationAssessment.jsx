@@ -1,6 +1,8 @@
 // @ts-nocheck
 "use client";
 import { useState, useRef, useEffect } from "react";
+import SmsConsentBox from "./SmsConsentBox";
+import { SELLER_SMS_CONSENT } from "../lib/smsConsent";
 
 const QUESTIONS = [
   {
@@ -96,6 +98,7 @@ const LOADING_MESSAGES = [
 export default function SituationAssessment() {
   const [step, setStep] = useState("landing"); // landing | contact | survey | loading | results | error
   const [contact, setContact] = useState({ name: "", email: "", phone: "" });
+  const [smsConsent, setSmsConsent] = useState(false); // REDPOINT_SMS_CONSENT_V1
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [results, setResults] = useState(null);
@@ -149,7 +152,14 @@ export default function SituationAssessment() {
       const res = await fetch("/api/generate-assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contact, answers: finalAnswers, questions: QUESTIONS }),
+        body: JSON.stringify({
+          contact,
+          answers: finalAnswers,
+          questions: QUESTIONS,
+          smsConsent,
+          consentText: smsConsent ? SELLER_SMS_CONSENT : "",
+          consentSource: typeof window !== "undefined" ? window.location.href : "",
+        }),
       });
 
       if (!res.ok) throw new Error("Assessment failed");
@@ -222,10 +232,8 @@ export default function SituationAssessment() {
           </div>
           <div>
             <label htmlFor="sa-phone" style={labelStyle}>PHONE *</label>
-            <input id="sa-phone" type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="(303) 555-0000" style={inputStyle} required aria-required="true" aria-describedby="sa-phone-consent" autoComplete="tel" />
-            <p id="sa-phone-consent" style={{ fontSize: "0.7rem", color: "rgba(232,226,214,0.45)", lineHeight: 1.6, margin: "8px 0 0" }}>
-              By providing your phone, you consent to receive follow-up calls or text messages from Redpoint Home Solutions about your property and inquiry. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy" style={{ color: "rgba(232,226,214,0.7)", textDecoration: "underline" }}>Privacy Policy</a>.
-            </p>
+            <input id="sa-phone" type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="(303) 555-0000" style={inputStyle} required aria-required="true" autoComplete="tel" />
+            <SmsConsentBox id="sa-sms-consent" checked={smsConsent} onChange={setSmsConsent} />
           </div>
           <div>
             <label htmlFor="sa-email" style={labelStyle}>EMAIL (for your results)</label>

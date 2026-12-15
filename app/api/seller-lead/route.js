@@ -1,3 +1,4 @@
+import { recordSmsConsent } from "../../lib/recordSmsConsent";
 // POST /api/seller-lead
 //
 // Writes a structured seller lead into OverWatch. Per the spec (section 6),
@@ -57,6 +58,15 @@ export async function POST(request) {
 
     const emailLower = email.trim().toLowerCase();
     const nowIso = new Date().toISOString();
+
+    // REDPOINT_SMS_CONSENT_V1: the /sell box is required, so every lead here is a Redpoint consent.
+    if (consentText) {
+      await recordSmsConsent({
+        phone, email: emailLower, name: `${firstName} ${lastName}`.trim(), consentText,
+        sourcePage: consentSource, ip: request.headers.get("x-forwarded-for")?.split(",")[0] || "",
+        source: "sell_funnel",
+      });
+    }
 
     // ---- Build enrichment_data blob (spec §6 shape) -----------------------
     const enrichmentData = {
