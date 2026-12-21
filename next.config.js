@@ -21,6 +21,14 @@ const nextConfig = {
           destination: "/deals/:path*",
         },
       ],
+      // QR_VIDEO_V1 (2026-12-21): the postcard QR opens /v/<token>, a short video of Matt for that
+      // owner. OverWatch web builds the page and logs the scan for the DE who mailed the card.
+      afterFiles: [
+        {
+          source: "/v/:path*",
+          destination: "https://web-production-3b954.up.railway.app/v/:path*",
+        },
+      ],
     };
   },
 };
