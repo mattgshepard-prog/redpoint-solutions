@@ -50,7 +50,7 @@ export default function DivorcePage() {
         A direct sale eliminates the variables that make divorce real estate painful. No showings to coordinate. No negotiations to argue about. No repairs to fund. We make one offer, both parties review it, and we close on your timeline.
       </p>
       <p>
-        We've closed divorce sales in as little as 10 days. The proceeds go directly to the title company and are distributed according to your settlement agreement.
+        The proceeds go directly to the title company and are distributed according to your settlement agreement.
       </p>
 
       <div className="callout">
