@@ -33,7 +33,6 @@ export default function ForcedMovePage() {
       </p>
       <ul>
         <li><strong>1-2 weeks:</strong> Prep, staging, photography, listing setup</li>
-        <li><strong>2-4 weeks:</strong> Showings, open houses, offers</li>
         <li><strong>2-4 weeks:</strong> Under contract: inspections, appraisal, buyer financing</li>
         <li><strong>1-2 weeks:</strong> Closing coordination</li>
       </ul>
@@ -47,13 +46,13 @@ export default function ForcedMovePage() {
       </p>
       <ul>
         <li><strong>Day 1:</strong> You tell us about the property. We may do a virtual or in-person walkthrough.</li>
-        <li><strong>Day 1-2:</strong> We make you a written offer with a clear breakdown of how we got to our number.</li>
+        <li><strong>Your offer:</strong> We show you exactly how we arrived at our number.</li>
         <li><strong>Day 3-7:</strong> If you accept, we open title and begin closing. We work with title companies that can turn around in days, not weeks.</li>
-        <li><strong>Day 7-14:</strong> We close. You get your funds. You're free to focus on your move.</li>
+        <li><strong>Closing:</strong> You pick the closing date. You get your funds and can focus on your move.</li>
       </ul>
 
       <div className="callout">
-        <p><strong>Your timeline is our timeline.</strong> Need to close in 7 days? We'll make it happen. Need 45 days because you're waiting for your new job's start date? That works too. You pick the date.</p>
+        <p><strong>Your timeline is our timeline.</strong> Need to close fast? As fast as 7 days. Need more time? You pick the date.</p>
       </div>
 
       <h2>The real question: what about price?</h2>
@@ -61,23 +60,21 @@ export default function ForcedMovePage() {
         Let's be honest about the tradeoff. A cash sale on a compressed timeline will typically net you less than a full-market listing with maximum exposure time. That's true for any cash buyer, including us.
       </p>
       <p>
-        But here's where we're different: because we're licensed contractors, we're not guessing at repair costs or padding our numbers with excessive contingencies. We make fair offers based on actual repair costs and current market value, and we'll show you exactly how we arrived at our number.
+        We make fair offers based on actual repair costs (we're contractors, remember) and current market value. We'll show you exactly how we arrived at our number.
       </p>
       <p>
-        And consider the hidden costs of a traditional sale: 5-6% realtor commissions, buyer repair credits, carrying costs while the house sits on market, and the stress of managing showings while packing your life into boxes.
+        Expect 5-6% in commissions, possible repair negotiations with buyers, and 60-90 days on market in current conditions.
       </p>
 
       <h2>Situations we see regularly</h2>
 
       <h3>Job relocations</h3>
       <p>
-        Corporate transfers with 30-60 day timelines. Sometimes your employer covers closing costs or offers a relocation package, we can work with your relo company directly if needed. We've coordinated with major relocation firms before.
-      </p>
+        A corporate transfer can leave you with a hard move date. We buy homes in the Denver metro area, and you pick the closing date.</p>
 
       <h3>Military PCS orders</h3>
       <p>
-        Permanent Change of Station moves are non-negotiable. If you're at Buckley, Peterson, Schriever, or any Colorado installation, we understand the urgency. We can close before your report date.
-      </p>
+        If your PCS orders set a hard move date, we understand the urgency. As fast as 7 days, and you pick the closing date.</p>
 
       <h3>Family emergencies</h3>
       <p>
@@ -93,13 +90,13 @@ export default function ForcedMovePage() {
       <ul>
         <li><strong>Repairs or cleaning:</strong> Leave the house as-is. We don't need you to fix anything, clean anything, or stage anything.</li>
         <li><strong>Showings:</strong> No strangers walking through your home. No weekend open houses. No scheduling around your packing.</li>
-        <li><strong>Contingencies:</strong> Our offers are not contingent on financing, appraisals, or selling another property.</li>
+        <li><strong>Costs:</strong> There are zero fees, zero commissions, and zero closing costs on your end. We cover everything.</li>
         <li><strong>Stuff you can't move:</strong> Leaving furniture, appliances, or items behind? Not a problem. We handle cleanouts.</li>
       </ul>
 
       <h2>One call, one conversation</h2>
       <p>
-        We know you're busy. One phone call or form submission and we'll get you an offer, usually within 24 hours. If the numbers work for you, we move immediately. If they don't, no hard feelings: we'll even help you think through your other options.
+        We know you're busy. One phone call or form submission and we'll get you an offer. If the numbers work for you, we move immediately. If they don't, no hard feelings: we'll even help you think through your other options.
       </p>
     </SituationLayout>
   );
