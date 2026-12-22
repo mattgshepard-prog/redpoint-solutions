@@ -45,6 +45,10 @@ function FAQItem({ item, isOpen, toggle }) {
   );
 }
 
+export const metadata = {
+  title: 'Redpoint Home Solutions | Sell Your Denver Metro Home Fast',
+}
+
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState(null);
   const [hoveredCard, setHoveredCard] = useState(null);
