@@ -6,7 +6,7 @@ import ContactForm from "../components/ContactForm";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Contact Redpoint Home Solutions | Get Help With Your Denver Property",
+  title: "Contact Redpoint | Get Help With Your Denver Property",
   description: "Ready to talk about your situation? Fill out the form or call us. We respond within 24 hours, or talk to someone right now at (720) 738-7998.",
 };
 
