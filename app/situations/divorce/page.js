@@ -15,6 +15,10 @@ export default function DivorcePage() {
       color="#6B5B7B"
       formSituation="Divorce"
     >
+      <p>
+        If you are going through a divorce and the house has to be sold or divided, we buy houses in any condition across the Denver metro area. Once both parties agree to our offer, we can typically close in 1-3 weeks.
+      </p>
+
       <h2>We get it, this is personal</h2>
       <p>
         Divorce is one of the most stressful things a person can go through. And the house, often your biggest shared asset, sits right in the middle of it. Emotions run high, timelines are tight, and every decision feels loaded.

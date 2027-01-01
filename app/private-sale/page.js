@@ -5,9 +5,9 @@ import FadeIn from "../components/FadeIn";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Sell Your Home Privately in Broomfield | Redpoint Home Solutions",
+  title: "Sell Your Home Privately | Redpoint Home Solutions",
   description:
-    "A private sale for Broomfield homeowners who are open to the right offer. No sign in the yard, no showings, no repairs, and you choose the closing date.",
+    "A private sale for homeowners who are open to the right offer. No sign in the yard, no showings, no repairs, and you choose the closing date.",
   alternates: { canonical: "https://redpointhomesolutions.com/private-sale" },
 };
 
@@ -70,7 +70,7 @@ export default function PrivateSalePage() {
 
             <h2>Who we are</h2>
             <p>
-              Redpoint Home Solutions is the brand of Redpoint Consulting, LLC, based in Broomfield. We work alongside Onsight Construction LLC, a licensed general contractor, and we live here too.
+              Redpoint Home Solutions is the brand of Redpoint Consulting, LLC. We work alongside Onsight Construction LLC, a licensed general contractor, and we live here too.
               We are not real estate agents and we don&rsquo;t charge commissions. We buy homes directly.
             </p>
 

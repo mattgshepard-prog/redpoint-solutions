@@ -10,7 +10,7 @@ import SellFunnelClient from "./SellFunnelClient";
 export const metadata = {
   title: "Sell Your House: Any Situation | Redpoint Home Solutions",
   description:
-    "Inherited a house, facing foreclosure, going through a divorce, or stuck with a property you can't fix? Talk through your real options, including ones that don't involve selling to us. No pressure, no obligation, no fees.",
+    "Inherited a house, facing foreclosure, going through a divorce, or stuck with a property you can't fix?",
   keywords:
     "sell house fast Denver, sell inherited house Colorado, foreclosure help Denver, divorce house sale Colorado, cash home buyer Denver, sell house as-is Denver, we buy houses Denver",
   alternates: { canonical: "https://redpointhomesolutions.com/sell" },
