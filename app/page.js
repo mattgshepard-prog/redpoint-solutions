@@ -13,7 +13,7 @@ const SITUATIONS = [
   { icon: "⚖️", title: "Going Through Divorce", slug: "divorce", subtitle: "Need to divide assets or sell fast", description: "When you need to move forward, the house can feel like an anchor. We help both parties reach a fair resolution quickly, with zero drama and complete discretion.", color: "#6B5B7B", stats: "Average timeline: 1-3 weeks" },
   { icon: "📋", title: "Tax Liens or Back Taxes", slug: "tax-liens", subtitle: "Facing penalties, auctions, or mounting debt", description: "Tax problems compound fast. Before the county takes action, you have options. We'll walk you through what's possible and help you keep as much equity as you can.", color: "#7B5B5B", stats: "Average timeline: 2-4 weeks" },
   { icon: "🔧", title: "Code Violations or Major Repairs", slug: "code-violations", subtitle: "Can't afford to fix it, can't sell it as-is", description: "Fines piling up. Contractors want $80K. Traditional buyers won't touch it. We buy houses in any condition: we're a licensed general contractor, so we actually know what the repairs cost.", color: "#5B6B7B", stats: "We handle ALL repairs" },
-  { icon: "✈️", title: "Need to Move Fast", slug: "forced-move", subtitle: "Job relocation, family emergency, life change", description: "Your job says 'be in Dallas in 30 days.' Your mom needs you across the country. Life doesn't wait for a 90-day listing. We close on your timeline so you can focus on what actually matters.", color: "#5B7B6B", stats: "Close in as little as 7 days" },
+  { icon: "✈️", title: "Need to Move Fast", slug: "forced-move", subtitle: "Job relocation, family emergency, life change", description: "Your job says 'be in Dallas in 30 days.' Your mom needs you across the country. We close on your timeline so you can focus on what actually matters.", color: "#5B7B6B", stats: "Close in as little as 7 days" },
 ];
 
 const TESTIMONIALS = [
@@ -223,7 +223,7 @@ export default function HomePage() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-              {[{ num: "15+", label: "Years in Colorado Construction", icon: "🏗️" }, { num: "500+", label: "Homes Renovated or Built", icon: "🏠" }, { num: "$0", label: "Fees to You, Ever", icon: "💰" }, { num: "24hr", label: "Offer Turnaround", icon: "⚡" }].map((stat) => (
+              {[{ num: "15+", label: "Years in Colorado Construction", icon: "🏗️" }, { num: "$0", label: "Fees to You, Ever", icon: "💰" }, ].map((stat) => (
                 <div key={stat.label} style={{ background: "var(--card-bg)", borderRadius: 14, padding: "28px 22px", border: "1px solid rgba(232,226,214,0.06)", textAlign: "center" }}>
                   <div style={{ fontSize: "1.6rem", marginBottom: 10 }}>{stat.icon}</div>
                   <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.8rem", fontWeight: 700, color: "var(--warm)", marginBottom: 6 }}>{stat.num}</div>
@@ -316,7 +316,7 @@ export default function HomePage() {
               Ready to talk? <span style={{ color: "var(--warm)", fontStyle: "italic" }}>No pressure.</span>
             </h2>
             <p style={{ fontSize: "1rem", color: "rgba(232,226,214,0.6)", maxWidth: 480, margin: "0 auto", lineHeight: 1.7, fontWeight: 300 }}>
-              Tell us a little about your situation. We'll reach out within 24 hours with some options, or call us right now.
+              Tell us a little about your situation, or call us right now.
             </p>
           </div>
         </FadeIn>

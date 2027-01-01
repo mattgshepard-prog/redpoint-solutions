@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "About Redpoint Home Solutions",
-  description: "We're licensed contractors with 15+ years in Colorado. We make offers based on actual repair costs and current market value, and we'll show you exactly how we arrived at our number.",
+  description: "We make fair offers based on actual repair costs (we're contractors, remember) and current market value. We'll show you exactly how we arrived at our number.",
   alternates: { canonical: "https://redpointhomesolutions.com/about" },
 };
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
               Redpoint Home Solutions exists because we saw an industry full of people who don't understand what they're buying. We make fair offers based on actual repair costs and current market value, and we'll show you exactly how we arrived at our number.
             </p>
             <p>
-              We come from the other side. Onsight Construction LLC has been building and renovating homes in Colorado since 2021, but our team's experience goes back 15+ years. We've gut-renovated Victorians in Boulder, converted basements in Broomfield, and rebuilt fire-damaged structures in the mountains.
+              We come from the other side. Onsight Construction LLC has been building and renovating homes in Colorado since 2021, but our team's experience goes back 15+ years. We've gut-renovated Victorians in Boulder, converted basements, and rebuilt fire-damaged structures in the mountains.
             </p>
             <p>
               That construction DNA is what makes our offers different. When we walk through your house, we don't see problems, we see a scope of work. We know the difference between a $3,000 drywall repair and a $30,000 foundation issue. We know which subcontractors to call and what materials cost this month, not last year.

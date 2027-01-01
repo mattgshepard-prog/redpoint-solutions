@@ -12,7 +12,7 @@ export default function ForcedMovePage() {
     <SituationLayout
       icon="✈️"
       title="You need to move fast."
-      subtitle="Life doesn't wait for a 90-day listing. Whether it's a job transfer, a family emergency, or a fresh start, we close on your timeline."
+      subtitle="Whether it's a job transfer, a family emergency, or a fresh start, we close on your timeline."
       color="#5B7B6B"
       formSituation="Need to Move Fast"
     >
@@ -27,28 +27,13 @@ export default function ForcedMovePage() {
         This isn't a distress sale, it's a time-constrained one. You might have a perfectly fine house in a great market. The problem isn't the property. The problem is the calendar.
       </p>
 
-      <h2>Why traditional sales don't work here</h2>
-      <p>
-        A typical home sale in the Denver metro market looks like this:
-      </p>
-      <ul>
-        <li><strong>1-2 weeks:</strong> Prep, staging, photography, listing setup</li>
-        <li><strong>2-4 weeks:</strong> Under contract: inspections, appraisal, buyer financing</li>
-        <li><strong>1-2 weeks:</strong> Closing coordination</li>
-      </ul>
-      <p>
-        That's 6-12 weeks minimum, assuming nothing falls through. And buyer financing contingencies mean the deal can collapse at any point. When you have a hard move date, that uncertainty is unacceptable.
-      </p>
-
       <h2>How we solve the time problem</h2>
       <p>
-        We buy with cash. No financing contingencies, no appraisal delays, no buyer cold feet. Here's what our timeline looks like:
+        Here's what our timeline looks like:
       </p>
       <ul>
-        <li><strong>Day 1:</strong> You tell us about the property. We may do a virtual or in-person walkthrough.</li>
         <li><strong>Your offer:</strong> We show you exactly how we arrived at our number.</li>
-        <li><strong>Day 3-7:</strong> If you accept, we open title and begin closing. We work with title companies that can turn around in days, not weeks.</li>
-        <li><strong>Closing:</strong> You pick the closing date. You get your funds and can focus on your move.</li>
+        <li><strong>Closing:</strong> You pick the closing date.</li>
       </ul>
 
       <div className="callout">
@@ -56,9 +41,6 @@ export default function ForcedMovePage() {
       </div>
 
       <h2>The real question: what about price?</h2>
-      <p>
-        Let's be honest about the tradeoff. A cash sale on a compressed timeline will typically net you less than a full-market listing with maximum exposure time. That's true for any cash buyer, including us.
-      </p>
       <p>
         We make fair offers based on actual repair costs (we're contractors, remember) and current market value. We'll show you exactly how we arrived at our number.
       </p>
